@@ -97,7 +97,7 @@ function createEnv(opts = {}) {
     Date: FDate, document, localStorage,
     navigator: opts.navigator || { onLine: true },
     location: opts.location || { protocol: 'https:', hash: '', href: 'https://example.test/' },
-    matchMedia: () => ({ matches: !!opts.standalone, addEventListener() {} }),
+    matchMedia: opts.matchMedia || (() => ({ matches: !!opts.standalone, addEventListener() {} })),
     setTimeout: (fn, ms) => addTimer(fn, ms, null),
     setInterval: (fn, ms) => addTimer(fn, ms, ms),
     clearTimeout: clearTimer, clearInterval: clearTimer,

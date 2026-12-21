@@ -1,4 +1,4 @@
-# Himmelur v1.9
+# Himmelur v1.10
 
 Sol og måne for valgt sted og dato: opp- og nedgang, høyde og retning nå, daglengde gjennom året, månefase, solverv og jevndøgn.
 
@@ -20,12 +20,14 @@ Krever Node 22 eller nyere. Ingen avhengigheter.
 | `test/app.test.js` | Klokke, datovalg, kalender, årsslider, stedsvalg, GPS og at ingen tall blir NaN |
 | `test/robusthet.test.js` | Ugyldig lagret sted, tastatur, «over horisont» ved oppgang og nedgang, to solnedganger samme døgn, tallrad under diagrammet, kalenderrader, sidens `<head>` |
 | `test/solbane.test.js` | Solbane-seksjonen: Baltimore-tallene fra referansebildet, solvervdatoer, sørlig halvkule, polare steder, diagram og kort |
+| `test/skins.test.js` | Skins: valg, lagring, følger systemet, meny og tastatur, alle tokens definert, kontrast (WCAG) for hvert skin |
 | `test/release.test.js` | Versjonsnummer og endringslogg er like overalt |
 | `test/harness.js` | Den simulerte nettleseren |
 
 Ved ny versjon: skriv testen først, endre så appen, og oppdater versjon i `package.json`, overskriften i `index.html`, endringsloggen i info-vinduet og lista under.
 
 ## Versjoner
+- **v1.10** – Fem skins: Mørk, Himmel, Lys, Solnedgang og Rainbow (som i PLC SignalScope), valgt med paletten ved siden av (i). Valget huskes; uten valg følger appen systemet. Lys har fått litt mørkere sol- og vinterfarge for bedre lesbarhet.
 - **v1.9** – Ny seksjon «Solbanen»: sommer- og vintersolverv i samme diagram med middagshøyde, oppgang, nedgang og daglengde, og tidspunktene da sommersola står like høyt som vintersola ved middag. Rettet: døgndiagrammet klippes ikke lenger på smale telefoner (320–360 px).
 - **v1.8** – Rettelser: tåler ugyldig lagret sted, tastatur ignoreres i info-vinduet og med Alt/Ctrl/Cmd, «over horisont» skifter ved riktig tidspunkt, begge solnedgangene vises når midnattssolen tar slutt, maks høyde og daglengde under diagrammet med lesbar tekst på mobil, kalenderen viser bare nødvendige uker, ryddig `<head>`.
 - **v1.7** – Ingen endringer i hvordan appen virker. Automatiske tester lagt til.
