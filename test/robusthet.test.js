@@ -180,7 +180,10 @@ test('Diagrammet tilpasser seg tilgjengelig bredde, så teksten ikke blir for li
   assert.equal(vb()[1], '720', 'aldri bredere enn 720');
   env.el('chart').parentNode = { clientWidth: 120 };
   api.renderChartBase();
-  assert.equal(vb()[1], '300', 'aldri smalere enn 300');
+  assert.equal(vb()[1], '240', 'aldri smalere enn 240');
+  env.el('chart').parentNode = { clientWidth: 258 };  // 320 px bred telefon
+  api.renderChartBase();
+  assert.equal(vb()[1], '258', 'på smal telefon tegnes diagrammet i faktisk bredde, uten å klippes');
 });
 
 test('Diagrammet tegnes på nytt når vinduet endrer størrelse', () => {

@@ -15,7 +15,7 @@
 /* Layout: ett kort-stykke for tid/sted, døgnkurve i full bredde, sol- og månepanel side om side (stablet på mobil) */
 :root{
   --bg:#ECEFF4; --surface:#F9FAFC; --ink:#1A2132; --muted:#5B6476; --line:#D2D8E2;
-  --sun:#B8661A; --sun-soft:#F3DFC6; --moon:#4F5F92; --moon-soft:#DCE1F0; --night:#DFE3EC;
+  --sun:#B8661A; --sun-soft:#F3DFC6; --moon:#4F5F92; --moon-soft:#DCE1F0; --night:#DFE3EC; --winter:#2A86C8; --winter-soft:#D5E6F5;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
@@ -23,10 +23,10 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0E1320; --surface:#161D2C; --ink:#E5E8EF; --muted:#8C95A8; --line:#283246;
-  --sun:#F0A23C; --sun-soft:#3A2C1C; --moon:#A9B7E0; --moon-soft:#262F48; --night:#121827; color-scheme:dark }}
+  --sun:#F0A23C; --sun-soft:#3A2C1C; --moon:#A9B7E0; --moon-soft:#262F48; --night:#121827; --winter:#63B4EE; --winter-soft:#1B2C40; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0E1320; --surface:#161D2C; --ink:#E5E8EF; --muted:#8C95A8; --line:#283246;
-  --sun:#F0A23C; --sun-soft:#3A2C1C; --moon:#A9B7E0; --moon-soft:#262F48; --night:#121827; color-scheme:dark }
+  --sun:#F0A23C; --sun-soft:#3A2C1C; --moon:#A9B7E0; --moon-soft:#262F48; --night:#121827; --winter:#63B4EE; --winter-soft:#1B2C40; color-scheme:dark }
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
 .wrap{max-width:980px;margin:0 auto;padding-block:20px 40px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -111,7 +111,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .chartbox .lg i.m{border-top:2.5px dashed var(--moon)}
 .chartbox .lg .grow{flex:1}
 .svgwrap{overflow-x:auto}
-#chart{width:100%;height:auto;display:block;min-width:300px}
+#chart{width:100%;height:auto;display:block;min-width:240px}
 
 /* Paneler */
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -192,13 +192,45 @@ footer p{margin:0 0 6px}
 .cstats .cv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(11px,3.4vw,19px);font-weight:500;white-space:nowrap}
 .cstats .cv.sun{color:var(--sun)} .cstats .cv.moon{color:var(--moon)}
 .cstats .cn{font-size:12px;color:var(--muted);min-height:1.2em}
+/* ---- v1.9: solbane ---- */
+.sbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sbhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.sbhead h2{margin:0;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em}
+.sbhead .sub{font-size:13px;color:var(--muted)}
+.sblegend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.sblegend .lg{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
+.sblegend .sw{display:inline-block;width:20px;border-top:3px solid var(--sun);align-self:center;flex:none}
+.sblegend .sw.win{border-top-color:var(--winter)} .sblegend .sw.sel{border-top:2.5px dashed var(--ink)}
+.sblegend b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+#pathChart{width:100%;height:auto;display:block;min-width:240px}
+.sbcap{margin:0;font-size:14px;line-height:1.55;max-width:70ch;color:var(--ink)}
+.sbcap b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.sbcards{grid-template-columns:1fr}}
+.sbcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sbtop{display:flex;align-items:center;gap:10px}
+.sbtop .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.sbtop h3{margin:0;font-family:var(--display);font-weight:700;font-size:18px}
+.sbdate{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.sbbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.sbbig .num{font-size:clamp(34px,9vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.sbbig span{font-size:13px;color:var(--muted)}
+.sbgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
+.sbgrid div{min-width:0}
+.sbgrid dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.sbgrid dd{margin:2px 0 0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sbgrid dd small{display:block;margin:1px 0 0;font:12px var(--body);color:var(--muted)}
+.sbdate{white-space:nowrap}.sbtop{flex-wrap:wrap}
+.sbgrid dd{font-size:clamp(14px,4.4vw,17px)}
+@media (max-width:380px){.sbox{padding:12px}.sbcard{padding:12px}.sbgrid{gap:10px}.sbgrid dt{letter-spacing:.04em;font-size:11px}}
+.sbfoot{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <div class="top">
-    <div class="brandrow"><h1 class="brand"><em>Himmel</em><span>ur</span><span class="ver">v1.8</span></h1><button class="infobtn" id="infobtn" aria-label="Om appen og hjelp" title="Om appen og hjelp">i</button></div>
+    <div class="brandrow"><h1 class="brand"><em>Himmel</em><span>ur</span><span class="ver">v1.9</span></h1><button class="infobtn" id="infobtn" aria-label="Om appen og hjelp" title="Om appen og hjelp">i</button></div>
     <div class="where">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       <input id="city" type="text" autocomplete="off" spellcheck="false" placeholder="Skriv nærmeste by …" aria-label="Nærmeste by eller koordinater">
@@ -281,6 +313,14 @@ footer p{margin:0 0 6px}
     </section>
   </div>
 
+  <section class="sbox" id="solbane" aria-labelledby="sbTitle">
+    <div class="sbhead"><h2 id="sbTitle">Solbanen</h2><span class="sub" id="sbSub"></span></div>
+    <div class="sblegend" id="sbLegend"></div>
+    <div class="svgwrap"><svg id="pathChart" viewBox="0 0 720 302" role="img" aria-label="Solbane sommer og vinter"></svg></div>
+    <p class="sbcap" id="sbCap"></p>
+    <div class="sbcards" id="sbCards"></div>
+  </section>
+
   <div class="modal" id="info" hidden>
     <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="infottl">
       <div class="mhead"><h2 id="infottl">Om Himmelur</h2><button class="ib" id="infoclose" aria-label="Lukk">✕</button></div>
@@ -289,6 +329,7 @@ footer p{margin:0 0 6px}
         <li><b>Sted:</b> skriv nærmeste by og trykk Enter, eller velg fra listen. Finner du ikke byen, skriv koordinater, for eksempel <span class="num">62.47, 6.15</span>.</li>
         <li><b>Dato:</b> trykk på klokken for å åpne kalenderen, bruk pilknappene ‹ › for én dag om gangen, eller dra årsslideren.</li>
         <li><b>Tastatur:</b> <kbd>←</kbd> <kbd>→</kbd> blar én dag. På slideren flytter <kbd>Page Up</kbd> og <kbd>Page Down</kbd> lengre steg.</li>
+        <li><b>Solbanen:</b> nederst viser diagrammet solas bane over himmelen ved sommer- og vintersolverv, med kompassretning langs bunnen. Den stiplede linjen er valgt dato, og den svarte prikken er sola akkurat nå.</li>
         <li><b>Tilbake til i dag:</b> knappen dukker opp ved slideren når en annen dato er valgt.</li>
       </ul>
       <h3>Beregninger</h3>
@@ -302,6 +343,7 @@ footer p{margin:0 0 6px}
       <p>Knappen vises bare der nettleseren tillater posisjon, for eksempel på GitHub Pages. Inne i Claude er den skjult.</p>
       <h3>Versjoner</h3>
       <div class="vlog">
+        <b>v1.9</b><span>Ny seksjon «Solbanen»: sommer- og vintersolverv i samme diagram med middagshøyde, oppgang, nedgang og daglengde, og klokkeslettene da sommersola står like høyt som vintersola ved middag. Rettet: døgndiagrammet klippes ikke lenger på smale telefoner (320–360 px).</span>
         <b>v1.8</b><span>Rettelser: tåler ugyldig lagret sted, piltaster ignoreres når info-vinduet er åpent eller Alt, Ctrl eller Cmd holdes inne, «over horisont» skifter akkurat ved oppgang og nedgang, begge solnedgangene vises når midnattssolen tar slutt, maks høyde og daglengde står under diagrammet med lesbar tekst på mobil, kalenderen viser bare de ukene måneden trenger.</span>
         <b>v1.7</b><span>Ingen endringer i hvordan appen virker. Nå testet automatisk: astronomiberegningene er kontrollert mot Meeus sine eksempler, og klokke, kalender, sted og GPS har tester.</span>
         <b>v1.6</b><span>Kristiansand er standardby ved første besøk.</span>
@@ -711,6 +753,7 @@ function renderDay(){
   drawDial();
   renderYear();
   renderChartBase();
+  renderSolbane();
   tick(true);
 }
 
@@ -808,7 +851,7 @@ const Y = a => PT + (yMax - Math.max(yMin, Math.min(yMax, a))) / (yMax - yMin) *
 function renderChartBase(){
   // Tegn i omtrent virkelig størrelse, slik at tekst og tall er lesbare også på smale skjermer
   const box = $("chart").parentNode, cw = box && box.clientWidth;
-  W = cw ? Math.round(Math.max(300, Math.min(720, cw))) : 720; H = W < 480 ? 240 : 230;
+  W = cw ? Math.round(Math.max(240, Math.min(720, cw))) : 720; H = W < 480 ? 240 : 230;
   $("chart").setAttribute("viewBox", `0 0 ${W} ${H}`);
   const c = day.curve;
   const hi = Math.max(30, ...c.map(p => Math.max(p.s, p.m)));
@@ -886,10 +929,201 @@ function tick(force){
     $("phSub").textContent = `${Math.round(ph.illum * 100)} % opplyst · ${dec(ph.age)} døgn gammel`;
     drawPhase(ph);
     renderNow(t, sa, ma);
+    pathNow(s.az, sa);
     dialNow(t);
     const off = tzOffset(t, tz) / 60;
     $("tzline").textContent = `Lokal tid for ${loc.name} · UTC${off >= 0 ? "+" : "−"}${String(Math.abs(off)).replace(".", ",")} · trykk for å velge dato`;
   }
+}
+
+// ---- Solbane: sommer mot vinter ----
+// Solvervdagene (lokal dato for solvervets tidspunkt) i året til valgt dato, med solas retning og høyde gjennom dagen.
+const PATH_STEP = 4 * 60000;
+let solv = null;     // solvervdagene for valgt år og sted (bufres)
+let sbSel = null;  // solbane for valgt dato, bare når datoen ikke er en solvervdag
+let pc = null;     // skala for solbane-diagrammet, brukt av «nå»-prikken
+const AZNAMES = ["N", "NØ", "Ø", "SØ", "S", "SV", "V", "NV"];
+const dayLabel = (o, opts) => fmt(loc.tz, opts).format(new Date(o.t0 + 43200000));
+
+// Punkter (tid, retning, tilsynelatende høyde) mens sola er over horisonten. Ett delstykke per sammenhengende periode.
+function sunPath(t0, t1, ev){
+  const times = [];
+  for (let t = t0; t < t1; t += PATH_STEP) times.push(t);
+  times.push(t1, ...ev.rises, ...ev.sets);
+  times.sort((a, b) => a - b);
+  const segs = []; let cur = null;
+  for (const t of times) {
+    const h = sunH(t, loc.lat, loc.lon), a = refract(h.alt);
+    if (a >= SUN_RISE_APP - 0.02) { if (!cur) { cur = []; segs.push(cur); } cur.push({ t, az: h.az, alt: Math.max(0, a) }); }
+    else cur = null;
+  }
+  return segs;
+}
+
+// Tidspunkter i [t0, t1] da sola står i høyden alt (grader, tilsynelatende), i stigende rekkefølge
+function altCrossings(t0, t1, alt){
+  const f = t => refract(sunH(t, loc.lat, loc.lon).alt) - alt, out = [];
+  let pt = t0, pf = f(t0);
+  for (let t = t0; t < t1; t += PATH_STEP) {
+    const tt = Math.min(t + PATH_STEP, t1), cf = f(tt);
+    if ((pf < 0) !== (cf < 0)) {
+      let lo = pt, hi = tt, flo = pf;
+      for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2, fm = f(mid); if ((fm < 0) === (flo < 0)) { lo = mid; flo = fm; } else hi = mid; }
+      out.push((lo + hi) / 2);
+    }
+    pt = tt; pf = cf;
+  }
+  return out;
+}
+
+function solsticeDay(year, k){
+  const inst = season(year, k), p = parts(inst, loc.tz);
+  const t0 = localMidnight(p.y, p.m, p.d, loc.tz), t1 = localMidnight(...nextDay(p.y, p.m, p.d), loc.tz);
+  const ev = dayEvents(t0, t1, loc.lat, loc.lon, false);
+  return { k, inst, y: p.y, m: p.m, d: p.d, t0, t1, ev, segs: sunPath(t0, t1, ev), noon: ev.transits[0] ? ev.transits[0].alt : null };
+}
+
+function solsticeSet(){
+  const key = `${day.y}|${loc.lat}|${loc.lon}|${loc.tz}`;
+  if (!solv || solv.key !== key) {
+    const north = loc.lat >= 0, jun = solsticeDay(day.y, 1), des = solsticeDay(day.y, 3);
+    solv = { key, north, summer: north ? jun : des, winter: north ? des : jun, cross: [] };
+    // Når står sommersola like høyt som vintersola ved middag?
+    const w = solv.winter.noon;
+    if (w != null && w > 1) solv.cross = altCrossings(solv.summer.t0, solv.summer.t1, w);
+  }
+  return solv;
+}
+
+function solCard(o, title, color){
+  const tz = loc.tz, ev = o.ev, sp = sunPair(ev), tr = ev.transits[0];
+  const none = ev.alwaysUp ? "midnattssol" : !ev.rises.length && !ev.sets.length ? "mørketid" : "";
+  const cell = (l, v, n) => `<div><dt>${l}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`;
+  return `<div class="sbcard">
+    <div class="sbtop"><span class="dot" style="background:${color}"></span><h3>${title}</h3><span class="sbdate">${dayLabel(o, { weekday: "short", day: "numeric", month: "long" })}</span></div>
+    <div class="sbbig"><b class="num" style="color:${color}">${tr ? dec(tr.alt) + "°" : "–"}</b><span>maks høyde ved middag${tr && tr.alt < 0 ? " (under horisonten)" : ""}</span></div>
+    <dl class="sbgrid">
+      ${cell("Soloppgang", sp.rise != null ? hm(sp.rise, tz) : "–", sp.rise != null ? "" : none || "oppe fra natten før")}
+      ${cell("Solnedgang", sp.set != null ? hm(sp.set, tz) : "–", sp.set != null ? "" : none || "oppe ved midnatt")}
+      ${cell("Sol i meridian", tr ? hm(tr.t, tz) : "–", "")}
+      ${cell("Daglengde", dur(ev.above), none)}
+    </dl>
+    <div class="sbfoot">Solverv inntreffer kl. ${hm(o.inst, tz)}</div>
+  </div>`;
+}
+
+function renderSolbane(){
+  const S = solsticeSet(), tz = loc.tz;
+  const same = o => o.y === day.y && o.m === day.m && o.d === day.d;
+  sbSel = same(S.summer) || same(S.winter) ? null : sunPath(day.t0, day.t1, day.sun);
+  const shortD = o => dayLabel(o, { day: "numeric", month: "short" });
+  const nm = o => o.noon == null ? "–" : dec(o.noon) + "°";
+  const tag = o => same(o) ? `<span class="mut">· ${sel ? "valgt dato" : "i dag"}</span>` : "";
+  const tr = day.sun.transits[0];
+  $("sbSub").textContent = `Middagshøyde ved sommer- og vintersolverv ${day.y}`;
+  $("sbLegend").innerHTML =
+      `<span class="lg"><i class="sw"></i>Sommer ${shortD(S.summer)} <b>${nm(S.summer)}</b> ${tag(S.summer)}</span>`
+    + `<span class="lg"><i class="sw win"></i>Vinter ${shortD(S.winter)} <b>${nm(S.winter)}</b> ${tag(S.winter)}</span>`
+    + (sbSel ? `<span class="lg"><i class="sw sel"></i>${sel ? "Valgt" : "I dag"} ${shortD({ t0: day.t0 })} <b>${tr ? dec(tr.alt) + "°" : "–"}</b></span>` : "");
+  const sn = S.summer.noon, wn = S.winter.noon, bits = [];
+  if (sn != null && wn != null) bits.push(`Forskjellen mellom sommer og vinter er <b>${dec(Math.abs(sn - wn))}°</b> i middagshøyde og <b>${dur(Math.abs(S.summer.ev.above - S.winter.ev.above))}</b> i daglengde.`);
+  if (S.cross.length) bits.push(`På sommersolverv står sola like høyt som den gjør ved middag på vintersolverv (${dec(wn)}°) kl. <b>${S.cross.map(t => hm(t, tz)).join("</b> og <b>")}</b>.`);
+  const polar = (o, navn) => o.ev.alwaysUp ? `Ved ${navn} går ikke sola ned (midnattssol).`
+    : !o.ev.rises.length && !o.ev.sets.length && (o.noon == null || o.noon < SUN_RISE_APP) ? `Ved ${navn} er sola under horisonten hele døgnet (mørketid), og høyest ${o.noon == null ? "–" : dec(o.noon) + "°"}.` : "";
+  for (const [o, n] of [[S.summer, "sommersolverv"], [S.winter, "vintersolverv"]]) { const t = polar(o, n); if (t) bits.push(t); }
+  $("sbCap").innerHTML = bits.join(" ");
+  $("sbCards").innerHTML = solCard(S.summer, "Sommersolverv", "var(--sun)") + solCard(S.winter, "Vintersolverv", "var(--winter)");
+  renderPathChart();
+}
+
+// Retning (kompass) mot høyde over horisonten. Sør (nord på den sørlige halvkule) står midt i diagrammet.
+function renderPathChart(){
+  if (!solv) return;
+  const S = solv, svg = $("pathChart"), box = svg.parentNode, cw = box && box.clientWidth, tz = loc.tz;
+  const W = cw ? Math.round(Math.max(240, Math.min(720, cw))) : 720;
+  const H = W < 480 ? 270 : Math.max(250, Math.round(W * 0.42));
+  const PL = 34, PR = 12, PT = 12, PB = 40;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const center = S.north ? 180 : 0;
+  const U = az => ((az - center + 540) % 360) - 180;
+  const selTr = day.sun.transits[0];
+  const curves = [
+    { id: "sommer", segs: S.summer.segs, col: "var(--sun)", w: 2.6, fill: "var(--sun-soft)", fo: 0.65, ev: S.summer.ev },
+    { id: "vinter", segs: S.winter.segs, col: "var(--winter)", w: 2.6, fill: "var(--winter-soft)", fo: 0.85, ev: S.winter.ev }];
+  if (sbSel) curves.push({ id: "valgt", segs: sbSel, col: "var(--ink)", w: 2, dash: "6 4", ev: day.sun });
+  let umin = Infinity, umax = -Infinity, amax = 0;
+  for (const c of curves) for (const sg of c.segs) for (const p of sg) { const u = U(p.az); if (u < umin) umin = u; if (u > umax) umax = u; if (p.alt > amax) amax = p.alt; }
+  umin = Math.min(Math.max(-180, Math.floor((umin - 8) / 45) * 45), -90);
+  umax = Math.max(Math.min(180, Math.ceil((umax + 8) / 45) * 45), 90);
+  const step = amax < 36 ? 10 : 20, ymax = Math.min(90, Math.max(2 * step, Math.ceil((amax + 4) / step) * step));
+  const X = u => PL + (u - umin) / (umax - umin) * (W - PL - PR);
+  const Y = a => PT + (ymax - a) / ymax * (H - PT - PB);
+  pc = { W, H, X, Y, U };
+  const f1 = v => v.toFixed(1), y0 = Y(0);
+  const halo = 'stroke="var(--surface)" stroke-width="3" paint-order="stroke" stroke-linejoin="round"';
+  const txt = 'font-size="10.5" fill="var(--muted)" font-family="JetBrains Mono,monospace"';
+  let g = "";
+  for (let a = step; a <= ymax; a += step) {
+    g += `<line x1="${PL}" x2="${W - PR}" y1="${f1(Y(a))}" y2="${f1(Y(a))}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+    g += `<text x="${PL - 6}" y="${f1(Y(a) + 4)}" text-anchor="end" ${txt}>${a}°</text>`;
+  }
+  for (let u = umin; u <= umax; u += 45) {
+    g += `<line x1="${f1(X(u))}" x2="${f1(X(u))}" y1="${PT}" y2="${f1(y0)}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+    g += `<text x="${f1(X(u))}" y="${H - PB + 18}" text-anchor="middle" ${txt}>${AZNAMES[Math.round(((center + u + 360) % 360) / 45) % 8]}</text>`;
+  }
+  g += `<line x1="${f1(X(0))}" x2="${f1(X(0))}" y1="${PT}" y2="${f1(y0)}" stroke="var(--muted)" stroke-opacity=".6" stroke-dasharray="3 4"/>`;
+  g += `<text x="${PL - 6}" y="${f1(y0 + 4)}" text-anchor="end" ${txt}>0°</text>`;
+  g += `<line x1="${PL}" x2="${W - PR}" y1="${f1(y0)}" y2="${f1(y0)}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.2"/>`;
+  // delstykker uten hopp over nord/sør-grensen i diagrammet
+  const pieces = segs => {
+    const out = [];
+    for (const sg of segs) {
+      let cur = [], pu = null;
+      for (const p of sg) { const u = U(p.az); if (pu !== null && Math.abs(u - pu) > 180) { out.push(cur); cur = []; } cur.push([X(u), Y(p.alt)]); pu = u; }
+      out.push(cur);
+    }
+    return out.filter(c => c.length > 1);
+  };
+  const lines = c => pieces(c.segs).map(pt => pt.map(([x, y], i) => `${i ? "L" : "M"}${f1(x)},${f1(y)}`).join(""));
+  for (const c of curves) if (c.fill) for (const d of lines(c)) {
+    const last = d.slice(d.lastIndexOf("L") + 1).split(",")[0];
+    g += `<path d="M${d.slice(1).split("L")[0].split(",")[0]},${f1(y0)}L${d.slice(1)}L${last},${f1(y0)}Z" fill="${c.fill}" fill-opacity="${c.fo}"/>`;
+  }
+  // sommersola på høyde med vintersolas middagshøyde
+  if (S.cross.length && S.winter.noon != null) {
+    const pts = S.cross.map(t => ({ t, x: X(U(sunH(t, loc.lat, loc.lon).az)) })), ya = Y(S.winter.noon);
+    const lo = Math.min(...pts.map(p => p.x)), hi = Math.max(...pts.map(p => p.x));
+    g += `<line x1="${f1(lo)}" x2="${f1(hi)}" y1="${f1(ya)}" y2="${f1(ya)}" stroke="var(--winter)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    for (const p of pts) g += `<circle cx="${f1(p.x)}" cy="${f1(ya)}" r="4.5" fill="var(--winter)" stroke="var(--surface)" stroke-width="1.6"/>`;
+  }
+  for (const c of [curves[1], curves[0], ...curves.slice(2)]) for (const d of lines(c))
+    g += `<path data-kurve="${c.id}" d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w}" ${c.dash ? `stroke-dasharray="${c.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+  // oppgang og nedgang på horisonten, og middagshøyde
+  for (const c of curves.slice(0, 2)) for (const sg of c.segs) for (const p of [sg[0], sg[sg.length - 1]])
+    if (p && p.alt < 0.35) g += `<circle cx="${f1(X(U(p.az)))}" cy="${f1(y0)}" r="3.2" fill="${c.col}" stroke="var(--surface)" stroke-width="1.2"/>`;
+  for (const c of curves) {
+    const tr = c.ev.transits[0];
+    if (tr && tr.alt > 0) g += `<circle cx="${f1(X(U(sunH(tr.t, loc.lat, loc.lon).az)))}" cy="${f1(Y(tr.alt))}" r="5.5" fill="${c.col}" stroke="var(--surface)" stroke-width="2"/>`;
+  }
+  let lab = "";
+  if (S.cross.length && S.winter.noon != null) {
+    const ya = Y(S.winter.noon), xs = S.cross.map(t => X(U(sunH(t, loc.lat, loc.lon).az))), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+    S.cross.forEach((t, i) => {
+      const left = xs[i] <= mid;
+      lab += `<text x="${f1(xs[i] + (left ? 8 : -8))}" y="${f1(ya + 15)}" text-anchor="${left ? "start" : "end"}" font-size="11.5" font-weight="600" fill="var(--winter)" font-family="JetBrains Mono,monospace" ${halo}>${hm(t, tz)}</text>`;
+    });
+  }
+  g += lab;
+  g += `<g id="pathNow"></g>`;
+  svg.innerHTML = g;
+  const f = o => o.noon == null ? "ingen sol" : dec(o.noon) + " grader";
+  svg.setAttribute("aria-label", `Solbane sommer og vinter. Middagshøyde ${f(S.summer)} ved sommersolverv og ${f(S.winter)} ved vintersolverv.`);
+}
+
+// Solas plass i solbane-diagrammet akkurat nå
+function pathNow(az, alt){
+  const g = $("pathNow"); if (!g || !pc) return;
+  g.innerHTML = alt < SUN_RISE_APP ? "" : `<circle cx="${pc.X(pc.U(az)).toFixed(1)}" cy="${pc.Y(Math.max(0, alt)).toFixed(1)}" r="6.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2.2"/>`;
 }
 
 // ---- Sted ----
@@ -1059,7 +1293,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("info")
 let rzRaf = 0;
 window.addEventListener("resize", () => {
   cancelAnimationFrame(rzRaf);
-  rzRaf = requestAnimationFrame(() => { if (day) { renderChartBase(); tick(true); } });
+  rzRaf = requestAnimationFrame(() => { if (day) { renderChartBase(); renderPathChart(); tick(true); } });
 });
 
 // ---- Start ----
