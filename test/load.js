@@ -13,7 +13,7 @@ const NAMES = [
   'CITIES', 'DEFAULT_CITY', 'matches', 'parseCoord', 'toLoc', 'distKm', 'nearestCity', 'loadLoc', 'saveLoc', 'cleanLoc', 'validTz', 'esc',
   // tilstand og skjerm
   'loc', 'sel', 'day', 'calView', 'todayYMD', 'shownMs', 'computeDay', 'setLoc', 'tick', 'stepDay', 'pickDate',
-  'resetToday', 'riseAlt', 'renderChartBase', 'SKINS', 'setSkin', 'applySkin', 'initSkin', 'openSkinMenu', 'closeSkinMenu', 'storedSkin', 'systemSkin', 'solsticeSet', 'solsticeDay', 'sunPath', 'altCrossings', 'renderSolbane', 'renderPathChart', 'pathNow', 'openCal', 'closeCal', 'renderCal', 'stepMonth', 'submitCity', 'showSugg',
+  'resetToday', 'riseAlt', 'renderChartBase', 'SKINS', 'setSkin', 'applySkin', 'initSkin', 'openSkinMenu', 'closeSkinMenu', 'storedSkin', 'systemSkin', 'TW', 'twilight', 'renderLys', 'renderTwBar', 'solsticeSet', 'solsticeDay', 'sunPath', 'altCrossings', 'renderSolbane', 'renderPathChart', 'pathNow', 'openCal', 'closeCal', 'renderCal', 'stepMonth', 'submitCity', 'showSugg',
 ];
 
 function load(opts = {}) { return loadApp(HTML, NAMES, opts); }
