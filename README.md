@@ -1,4 +1,4 @@
-# Himmelur v1.11
+# Himmelur v1.12
 
 Sol og måne for valgt sted og dato: opp- og nedgang, høyde og retning nå, daglengde gjennom året, månefase, solverv og jevndøgn.
 
@@ -22,12 +22,14 @@ Krever Node 22 eller nyere. Ingen avhengigheter.
 | `test/solbane.test.js` | Solbane-seksjonen: Baltimore-tallene fra referansebildet, solvervdatoer, sørlig halvkule, polare steder, diagram og kort |
 | `test/skins.test.js` | Skins: valg, lagring, følger systemet, meny og tastatur, alle tokens definert, kontrast (WCAG) for hvert skin |
 | `test/lys.test.js` | Gyllen time og tussmørke mot egen NOAA-utregning, polare steder, tekst og fargebånd, og skalaen i døgndiagrammet |
+| `test/faner.test.js` | Faner: innhold, bytte, lagring, tastatur og at diagrammene tegnes når fanen vises |
 | `test/release.test.js` | Versjonsnummer og endringslogg er like overalt |
 | `test/harness.js` | Den simulerte nettleseren |
 
 Ved ny versjon: skriv testen først, endre så appen, og oppdater versjon i `package.json`, overskriften i `index.html`, endringsloggen i info-vinduet og lista under.
 
 ## Versjoner
+- **v1.12** – Appen er delt i tre faner: I dag, Lys og Året. Fanene ligger under datoen på PC og nederst på mobil, og sist brukte fane huskes. «Tilbake til i dag» står nå under datoen og er synlig i alle faner. Datoboksen har samme høyde for alle datoer på mobil, så siden ikke hopper når du blar.
 - **v1.11** – Ny seksjon «Når blir det mørkt?» med gyllen time og borgerlig, nautisk og astronomisk tussmørke, morgen og kveld. Rettet: solkurven i døgndiagrammet flater ikke lenger ut om natten, og enhjørningen i Rainbow dekker ikke lenger månekurven.
 - **v1.10** – Fem skins: Mørk, Himmel, Lys, Solnedgang og Rainbow (som i PLC SignalScope), valgt med paletten ved siden av (i). Valget huskes; uten valg følger appen systemet. Lys har fått litt mørkere sol- og vinterfarge for bedre lesbarhet.
 - **v1.9** – Ny seksjon «Solbanen»: sommer- og vintersolverv i samme diagram med middagshøyde, oppgang, nedgang og daglengde, og tidspunktene da sommersola står like høyt som vintersola ved middag. Rettet: døgndiagrammet klippes ikke lenger på smale telefoner (320–360 px).
