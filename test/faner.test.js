@@ -47,10 +47,11 @@ test('Valgt dato beholdes mellom fanene, og piltastene blar dag i alle', () => {
   }
 });
 
-test('Innholdet ligger i riktig fane, og «Tilbake til i dag» ligger utenfor fanene', () => {
+test('Innholdet ligger i riktig fane, og årsslideren og «Tilbake til i dag» er felles for alle', () => {
   const at = id => src.indexOf(`id="${id}"`), [p1, p2, p3, end] = ['p-dag', 'p-lys', 'p-aar', 'info'].map(at);
   for (const id of ['chart', 'sRows', 'mRows']) assert.ok(at(id) > p1 && at(id) < p2, id);
   assert.ok(at('twRows') > p2 && at('twRows') < p3);
-  for (const id of ['yslider', 'pathChart', 'sbCards']) assert.ok(at(id) > p3 && at(id) < end, id);
-  assert.ok(at('reset') < at('tabs') && at('tabs') < p1);
+  for (const id of ['pathChart', 'sbCards']) assert.ok(at(id) > p3 && at(id) < end, id);
+  for (const id of ['yslider', 'reset']) assert.ok(at(id) > at('timebtn') && at(id) < at('tabs'), id);
+  assert.ok(at('tabs') < p1);
 });
