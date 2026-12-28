@@ -9,7 +9,8 @@ test('Oppstart: klokke, dato og sted vises, og sol- og månepanelene fylles', ()
   const { env, api } = load({ now: NOON });
   assert.equal(env.el('clock').textContent, '13:00:00');
   assert.equal(env.el('datestr').textContent, 'Mandag 26. oktober 2026');
-  assert.match(env.el('tzline').textContent, /Lokal tid for Kristiansand · UTC\+1/);
+  assert.match(env.el('tzline').textContent, /Lokal tid for Kristiansand ·/);
+  assert.equal(env.el('tzutc').textContent, 'UTC+1');
   assert.match(env.el('coord').innerHTML, /Kristiansand/);
   assert.match(env.el('sRows').innerHTML, /Soloppgang/);
   assert.match(env.el('sRows').innerHTML, /Neste vintersolverv/);
@@ -145,7 +146,7 @@ test('Sted: bytte by oppdaterer visning, lagres, og tidssone følger byen', () =
   api.submitCity();
   assert.equal(api.loc.name, 'Tokyo');
   assert.equal(env.el('clock').textContent, '21:00:00');
-  assert.match(env.el('tzline').textContent, /UTC\+9/);
+  assert.equal(env.el('tzutc').textContent, 'UTC+9');
   assert.equal(JSON.parse(env.storage.get('solmane.loc')).name, 'Tokyo');
   assert.equal(env.el('city').value, 'Tokyo');
 });
