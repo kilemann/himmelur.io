@@ -1,4 +1,4 @@
-# Himmelur v1.13
+# Himmelur v1.14
 
 Sol og måne for valgt sted og dato: opp- og nedgang, høyde og retning nå, daglengde gjennom året, månefase, solverv og jevndøgn.
 
@@ -29,6 +29,7 @@ Krever Node 22 eller nyere. Ingen avhengigheter.
 Ved ny versjon: skriv testen først, endre så appen, og oppdater versjon i `package.json`, overskriften i `index.html`, endringsloggen i info-vinduet og lista under.
 
 ## Versjoner
+- **v1.14** – Fanen Året heter nå Solbanen.
 - **v1.13** – Årsslideren er nå synlig i alle tre fanene, rett under datoen. «Tilbake til i dag» ligger i slideren.
 - **v1.12** – Appen er delt i tre faner: I dag, Lys og Året. Fanene ligger under datoen på PC og nederst på mobil, og sist brukte fane huskes. «Tilbake til i dag» står nå under datoen og er synlig i alle faner. Datoboksen har samme høyde for alle datoer på mobil, så siden ikke hopper når du blar.
 - **v1.11** – Ny seksjon «Når blir det mørkt?» med gyllen time og borgerlig, nautisk og astronomisk tussmørke, morgen og kveld. Rettet: solkurven i døgndiagrammet flater ikke lenger ut om natten, og enhjørningen i Rainbow dekker ikke lenger månekurven.

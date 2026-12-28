@@ -1,5 +1,5 @@
 'use strict';
-/* Faner (v1.12): I dag, Lys og Året. */
+/* Faner (v1.12): I dag, Lys og Solbanen (id «aar», beholdt så lagret fanevalg fortsatt virker). */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
