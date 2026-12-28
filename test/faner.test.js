@@ -6,8 +6,8 @@ const fs = require('node:fs');
 const { load, HTML } = require('./load');
 const now = Date.UTC(2026, 9, 26, 12), KEY = 'himmelur.tab';
 const src = fs.readFileSync(HTML, 'utf8');
-const visible = env => ['dag', 'lys', 'aar'].filter(k => !env.el('p-' + k).hidden);
-const current = env => ['dag', 'lys', 'aar'].filter(k => env.el('tab-' + k).getAttribute('aria-current') === 'page');
+const visible = env => ['dag', 'lys', 'aar', 'kart'].filter(k => !env.el('p-' + k).hidden);
+const current = env => ['dag', 'lys', 'aar', 'kart'].filter(k => env.el('tab-' + k).getAttribute('aria-current') === 'page');
 
 test('Starter på I dag, og nøyaktig én fane er synlig og merket', () => {
   const { env } = load({ now });

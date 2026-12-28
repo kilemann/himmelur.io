@@ -1,4 +1,4 @@
-# Himmelur v1.15
+# Himmelur v1.16
 
 Sol og måne for valgt sted og dato: opp- og nedgang, høyde og retning nå, daglengde gjennom året, månefase, solverv og jevndøgn.
 
@@ -23,12 +23,14 @@ Krever Node 22 eller nyere. Ingen avhengigheter.
 | `test/skins.test.js` | Skins: valg, lagring, følger systemet, meny og tastatur, alle tokens definert, kontrast (WCAG) for hvert skin |
 | `test/lys.test.js` | Gyllen time og tussmørke mot egen NOAA-utregning, polare steder, tekst og fargebånd, og skalaen i døgndiagrammet |
 | `test/faner.test.js` | Faner: innhold, bytte, lagring, tastatur og at diagrammene tegnes når fanen vises |
+| `test/kart.test.js` | Kartet: projeksjon, solhøyde per piksel, klokkeslett, sommertid og steder utenfor kartet |
 | `test/release.test.js` | Versjonsnummer og endringslogg er like overalt |
 | `test/harness.js` | Den simulerte nettleseren |
 
 Ved ny versjon: skriv testen først, endre så appen, og oppdater versjon i `package.json`, overskriften i `index.html`, endringsloggen i info-vinduet og lista under.
 
 ## Versjoner
+- **v1.16** – Ny fane «Kart»: dagslys, tussmørke og natt over Europa for valgt dag, med egen slider fra midnatt til midnatt. Kartdata: Natural Earth (public domain), bygget med `tools/kart.mjs`.
 - **v1.15** – Klokkeboksen har nå samme størrelse for alle datoer på alle skjermbredder.
 - **v1.14** – Fanen Året heter nå Solbanen.
 - **v1.13** – Årsslideren er nå synlig i alle tre fanene, rett under datoen. «Tilbake til i dag» ligger i slideren.
